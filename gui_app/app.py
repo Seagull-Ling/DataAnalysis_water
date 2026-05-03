@@ -270,7 +270,7 @@ elif page == "全年用水分析":
                 yaxis_title="用水量 (立方米)",
                 xaxis=dict(tickmode='linear', tick0=0, dtick=1)
             )
-            st.plotly_chart(fig_hour, use_container_width=True)
+            st.plotly_chart(fig_hour)
             
             st.write("**关键结论:**")
             total_hourly = sum(hourly_stats['values'])
@@ -298,7 +298,7 @@ elif page == "全年用水分析":
                 xaxis_title="星期",
                 yaxis_title="用水量 (立方米)"
             )
-            st.plotly_chart(fig_week, use_container_width=True)
+            st.plotly_chart(fig_week)
             
             st.write("**关键结论:**")
             st.info(f"""
@@ -320,7 +320,7 @@ elif page == "全年用水分析":
                 xaxis_title="月份",
                 yaxis_title="用水量 (立方米)"
             )
-            st.plotly_chart(fig_month, use_container_width=True)
+            st.plotly_chart(fig_month)
             
             st.write("**关键结论:**")
             st.info(f"""
@@ -351,7 +351,7 @@ elif page == "全年用水分析":
                 title="季度用水量分布",
                 showlegend=False
             )
-            st.plotly_chart(fig_quarter, use_container_width=True)
+            st.plotly_chart(fig_quarter)
             
             st.write("**关键结论:**")
             quarter_data = list(zip(quarterly_stats['quarters'], quarterly_stats['values'], quarterly_stats['percentages']))
@@ -385,14 +385,14 @@ elif page == "全年用水分析":
                 yaxis_title="用水量 (立方米)",
                 xaxis_tickangle=-45
             )
-            st.plotly_chart(fig_user, use_container_width=True)
+            st.plotly_chart(fig_user)
             
             st.write("**用户用水统计表格:**")
             user_df = pd.DataFrame({
                 '用户编号': user_stats['users'],
                 '用水量(立方米)': user_stats['consumptions']
             })
-            st.dataframe(user_df.head(top_n), use_container_width=True)
+            st.dataframe(user_df.head(top_n))
 
 
 elif page == "时段统计分析":
@@ -428,7 +428,7 @@ elif page == "时段统计分析":
                     yaxis_title="用水量 (立方米)",
                     xaxis_tickangle=-45
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig)
                 
                 col1, col2, col3, col4 = st.columns(4)
                 with col1:
@@ -458,7 +458,7 @@ elif page == "时段统计分析":
                 xaxis_title="星期",
                 yaxis_title="用水量 (立方米)"
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig)
             
             st.info(f"""
             - 一周用水高峰: {weekly_stats['max_weekday']}
@@ -482,7 +482,7 @@ elif page == "时段统计分析":
                 xaxis_title="月份",
                 yaxis_title="用水量 (立方米)"
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig)
             
             st.info(f"""
             - 用水高峰月: {monthly_stats.get('max_month', 'N/A')}
@@ -515,7 +515,7 @@ elif page == "时段统计分析":
                 showlegend=False,
                 height=500
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig)
             
             st.write("**季度统计表格:**")
             quarter_df = pd.DataFrame({
@@ -523,7 +523,7 @@ elif page == "时段统计分析":
                 '用水量(立方米)': quarterly_stats['values'],
                 '占比(%)': [f"{p:.1f}%" for p in quarterly_stats['percentages']]
             })
-            st.dataframe(quarter_df, use_container_width=True)
+            st.dataframe(quarter_df)
         
         elif analysis_type == "某月时段分析":
             st.write("### 某月时段分析")
@@ -548,7 +548,7 @@ elif page == "时段统计分析":
                         xaxis_title="小时",
                         yaxis_title="用水量 (立方米)"
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig)
             
             with col2:
                 if daily_in_month['days']:
@@ -564,7 +564,7 @@ elif page == "时段统计分析":
                         xaxis_title="日期",
                         yaxis_title="用水量 (立方米)"
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig)
 
 
 elif page == "交互式查询":
@@ -637,7 +637,7 @@ elif page == "交互式查询":
                                     xaxis_title="日期",
                                     yaxis_title="用水量 (立方米)"
                                 )
-                                st.plotly_chart(fig, use_container_width=True)
+                                st.plotly_chart(fig)
                             
                             st.write("#### 时段分布")
                             if hourly_stats['values']:
@@ -651,10 +651,10 @@ elif page == "交互式查询":
                                     xaxis_title="小时",
                                     yaxis_title="用水量 (立方米)"
                                 )
-                                st.plotly_chart(fig, use_container_width=True)
+                                st.plotly_chart(fig)
                         
                         st.write("#### 数据预览")
-                        st.dataframe(filtered_df.head(50), use_container_width=True)
+                        st.dataframe(filtered_df.head(50))
         
         elif query_type == "用户查询":
             st.write("#### 用户用水查询")
@@ -701,17 +701,17 @@ elif page == "交互式查询":
                                     xaxis_title="日期",
                                     yaxis_title="用水量 (立方米)"
                                 )
-                                st.plotly_chart(fig, use_container_width=True)
+                                st.plotly_chart(fig)
                             
                             st.write("#### 用户用水量统计")
                             user_df = pd.DataFrame({
                                 '用户编号': user_stats['users'],
                                 '用水量(立方米)': user_stats['consumptions']
                             })
-                            st.dataframe(user_df, use_container_width=True)
+                            st.dataframe(user_df)
                             
                             st.write("#### 数据预览")
-                            st.dataframe(filtered_df.head(50), use_container_width=True)
+                            st.dataframe(filtered_df.head(50))
         
         elif query_type == "月度查询":
             st.write("#### 月度用水查询")
@@ -758,7 +758,7 @@ elif page == "交互式查询":
                                             xaxis_title="月份",
                                             yaxis_title="用水量 (立方米)"
                                         )
-                                        st.plotly_chart(fig, use_container_width=True)
+                                        st.plotly_chart(fig)
                                 
                                 with col2:
                                     if hourly_stats['values']:
@@ -773,10 +773,10 @@ elif page == "交互式查询":
                                             xaxis_title="小时",
                                             yaxis_title="用水量 (立方米)"
                                         )
-                                        st.plotly_chart(fig, use_container_width=True)
+                                        st.plotly_chart(fig)
                             
                             st.write("#### 数据预览")
-                            st.dataframe(filtered_df.head(50), use_container_width=True)
+                            st.dataframe(filtered_df.head(50))
         
         elif query_type == "时段查询":
             st.write("#### 时段用水查询")
@@ -830,7 +830,7 @@ elif page == "交互式查询":
                                         xaxis_title="小时",
                                         yaxis_title="用水量 (立方米)"
                                     )
-                                    st.plotly_chart(fig, use_container_width=True)
+                                    st.plotly_chart(fig)
                             
                             with col2:
                                 if weekly_stats['values']:
@@ -845,10 +845,10 @@ elif page == "交互式查询":
                                         xaxis_title="星期",
                                         yaxis_title="用水量 (立方米)"
                                     )
-                                    st.plotly_chart(fig, use_container_width=True)
+                                    st.plotly_chart(fig)
                         
                         st.write("#### 数据预览")
-                        st.dataframe(filtered_df.head(50), use_container_width=True)
+                        st.dataframe(filtered_df.head(50))
 
 
 elif page == "模拟实时监控":
@@ -942,7 +942,7 @@ elif page == "模拟实时监控":
                         xaxis_title="时间",
                         yaxis_title="活跃用户数"
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig)
         
         with col2:
             st.write("### 实时用水流量")
@@ -968,7 +968,7 @@ elif page == "模拟实时监控":
                             xaxis_title="时间",
                             yaxis_title="用水量 (立方米)"
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig)
         
         st.write("---")
         st.write("### 异常提醒")
@@ -983,7 +983,7 @@ elif page == "模拟实时监控":
                 
                 if len(high_usage) > 0:
                     st.warning(f"⚠️ 检测到大流量用水记录: {len(high_usage)} 条")
-                    st.dataframe(high_usage[['HY_METER_NUMBER', 'HY_TIME_STAMP', '单位时间用水']].head(10), use_container_width=True)
+                    st.dataframe(high_usage[['HY_METER_NUMBER', 'HY_TIME_STAMP', '单位时间用水']].head(10))
                 else:
                     st.success("✅ 近期无异常大流量用水记录")
 
@@ -1053,11 +1053,11 @@ elif page == "热力分析":
                             marker_colors=['#1f77b4', '#2ca02c', '#ff7f0e', '#d62728']
                         ))
                         fig.update_layout(title="异常用户分布")
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig)
                     
                     with col2:
                         st.write("### 详细统计表格")
-                        st.dataframe(anomaly_df, use_container_width=True)
+                        st.dataframe(anomaly_df)
                         
                         if result['steal_suspicion'] > 0:
                             st.error(f"⚠️ 发现 {result['steal_suspicion']} 户存在偷热嫌疑，建议重点关注！")
@@ -1073,26 +1073,26 @@ elif page == "热力分析":
                     tab1, tab2, tab3, tab4 = st.tabs(["全部用户", "偷热嫌疑", "流量异常", "停热用户"])
                     
                     with tab1:
-                        st.dataframe(df, use_container_width=True)
+                        st.dataframe(df)
                     
                     with tab2:
                         steal_df = df[df['备注'] == '存在偷热嫌疑']
                         if not steal_df.empty:
-                            st.dataframe(steal_df, use_container_width=True)
+                            st.dataframe(steal_df)
                         else:
                             st.info("无偷热嫌疑用户")
                     
                     with tab3:
                         flow_df = df[df['备注'] == '流量异常']
                         if not flow_df.empty:
-                            st.dataframe(flow_df, use_container_width=True)
+                            st.dataframe(flow_df)
                         else:
                             st.info("无流量异常用户")
                     
                     with tab4:
                         stop_df = df[df['备注'] == '停热']
                         if not stop_df.empty:
-                            st.dataframe(stop_df, use_container_width=True)
+                            st.dataframe(stop_df)
                         else:
                             st.info("无停热用户")
 
@@ -1149,14 +1149,14 @@ elif page == "异常用户分析":
                     yaxis_title="夜间用水量 (立方米)",
                     xaxis_tickangle=-45
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig)
                 
                 st.write("#### 用户列表")
                 night_df = pd.DataFrame({
                     '用户编号': users,
                     '夜间用水量(立方米)': values
                 })
-                st.dataframe(night_df, use_container_width=True)
+                st.dataframe(night_df)
                 
                 st.warning(f"⚠️ 共发现 {len(night_high)} 户夜间高用水用户，建议核实是否存在漏水或异常用水情况")
             else:
@@ -1184,14 +1184,14 @@ elif page == "异常用户分析":
                     yaxis_title="用水量 (立方米)",
                     xaxis_tickangle=-45
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig)
                 
                 st.write("#### 用户列表")
                 low_df = pd.DataFrame({
                     '用户编号': users,
                     '用水量(立方米)': values
                 })
-                st.dataframe(low_df, use_container_width=True)
+                st.dataframe(low_df)
                 
                 st.warning(f"⚠️ 共发现 {len(low_users)} 户低用水量用户，可能为空户，建议核实")
             else:
@@ -1209,7 +1209,7 @@ elif page == "异常用户分析":
                 zero_df = pd.DataFrame({
                     '用户编号': [str(u) for u in zero_users]
                 })
-                st.dataframe(zero_df, use_container_width=True)
+                st.dataframe(zero_df)
                 
                 st.error(f"⚠️ 共发现 {len(zero_users)} 户零用水量用户，强烈建议核实是否为空户或表计故障")
             else:
@@ -1230,7 +1230,7 @@ elif page == "异常用户分析":
                 xaxis_title="用水量 (立方米)",
                 yaxis_title="用户数"
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig)
             
             st.write("**统计信息:**")
             col1, col2, col3, col4 = st.columns(4)
