@@ -113,10 +113,10 @@ def main():
     print(f"  1. 预测模型:")
     if 'linear_regression' in prediction_results:
         linear_metrics = prediction_results['linear_regression'].get('metrics', {})
-        print(f"     - 线性回归测试集 R²: {linear_metrics.get('test_r2', 0):.4f}")
+        print(f"     - 线性回归测试集 R2: {linear_metrics.get('test_r2', 0):.4f}")
     if 'polynomial_regression' in prediction_results:
         poly_metrics = prediction_results['polynomial_regression'].get('metrics', {})
-        print(f"     - 多项式回归测试集 R²: {poly_metrics.get('test_r2', 0):.4f}")
+        print(f"     - 多项式回归测试集 R2: {poly_metrics.get('test_r2', 0):.4f}")
 
     print(f"\n  2. 异常检测:")
     print(f"     - 疑似空户: {anomaly_summary.get('low_consumption_count', 0)} 户")
@@ -137,7 +137,7 @@ def main():
     if 'temperature_water' in correlation_results:
         temp_water = correlation_results['temperature_water']
         print(f"     - 温度与用水量相关系数: {temp_water.get('correlation', 0):.4f}")
-        print(f"     - 决定系数 R²: {temp_water.get('r_squared', 0):.4f}")
+        print(f"     - 决定系数 R2: {temp_water.get('r_squared', 0):.4f}")
 
     print("\n" + "=" * 60)
     print("程序运行结束。")

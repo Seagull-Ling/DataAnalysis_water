@@ -349,7 +349,7 @@ class AnomalyDetector:
                 list(self.anomaly_results.get('low_consumption', {}).get('all', pd.DataFrame()).get('UserID', [])) +
                 list(self.anomaly_results.get('spike_users', {}).get('all', pd.DataFrame()).get('UserID', [])) +
                 list(self.anomaly_results.get('pattern_anomaly', {}).get('all', pd.DataFrame()).get('UserID', []))
-            )
+            ))
         }
 
         print(f"\n异常检测汇总:")

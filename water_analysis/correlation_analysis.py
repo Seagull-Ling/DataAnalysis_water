@@ -118,7 +118,7 @@ class CorrelationAnalyzer:
 
         print(f"\n  温度与用水量回归分析:")
         print(f"    相关系数 (R): {r_value:.4f}")
-        print(f"    决定系数 (R²): {r_value**2:.4f}")
+        print(f"    决定系数 (R2): {r_value**2:.4f}")
         print(f"    回归方程: 用水量 = {slope:.4f} * 温度 + {intercept:.4f}")
         print(f"    P值: {p_value:.4f}")
         print(f"    {'统计显著' if p_value < 0.05 else '统计不显著'} (p < 0.05)")
@@ -252,7 +252,7 @@ class CorrelationAnalyzer:
         r_squared = temp_water['r_squared']
 
         equation = f'y = {slope:.4f}x + {intercept:.4f}'
-        ax.text(0.05, 0.95, f'回归方程: {equation}\nR² = {r_squared:.4f}',
+        ax.text(0.05, 0.95, f'回归方程: {equation}\nR2 = {r_squared:.4f}',
                 transform=ax.transAxes, verticalalignment='top',
                 bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
 
@@ -378,7 +378,7 @@ class CorrelationAnalyzer:
             temp_water = self.correlation_results['temperature_water']
             summary.append("\n【温度与用水量回归分析】")
             summary.append(f"  - 回归方程: 用水量 = {temp_water['slope']:.4f} * 温度 + {temp_water['intercept']:.4f}")
-            summary.append(f"  - 决定系数 R²: {temp_water['r_squared']:.4f}")
+            summary.append(f"  - 决定系数 R2: {temp_water['r_squared']:.4f}")
             summary.append(f"  - P值: {temp_water['p_value']:.4f}")
             if temp_water['p_value'] < 0.05:
                 summary.append(f"  - 结论: 温度对用水量的影响统计显著 (p < 0.05)")

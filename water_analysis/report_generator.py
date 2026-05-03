@@ -53,12 +53,12 @@ class ReportGenerator:
             self.add_subsection("1.1 线性回归模型")
             linear_content = f"""
   训练集性能:
-    - R² 决定系数: {linear_metrics.get('train_r2', 0):.4f}
+    - R2 决定系数: {linear_metrics.get('train_r2', 0):.4f}
     - RMSE 均方根误差: {linear_metrics.get('train_rmse', 0):.4f}
     - MAE 平均绝对误差: {linear_metrics.get('train_mae', 0):.4f}
 
   测试集性能:
-    - R² 决定系数: {linear_metrics.get('test_r2', 0):.4f}
+    - R2 决定系数: {linear_metrics.get('test_r2', 0):.4f}
     - RMSE 均方根误差: {linear_metrics.get('test_rmse', 0):.4f}
     - MAE 平均绝对误差: {linear_metrics.get('test_mae', 0):.4f}
 """
@@ -76,11 +76,11 @@ class ReportGenerator:
             self.add_subsection("1.3 多项式回归模型 (degree=2)")
             poly_content = f"""
   训练集性能:
-    - R² 决定系数: {poly_metrics.get('train_r2', 0):.4f}
+    - R2 决定系数: {poly_metrics.get('train_r2', 0):.4f}
     - RMSE 均方根误差: {poly_metrics.get('train_rmse', 0):.4f}
 
   测试集性能:
-    - R² 决定系数: {poly_metrics.get('test_r2', 0):.4f}
+    - R2 决定系数: {poly_metrics.get('test_r2', 0):.4f}
     - RMSE 均方根误差: {poly_metrics.get('test_rmse', 0):.4f}
 """
             self.add_paragraph(poly_content)
@@ -90,8 +90,8 @@ class ReportGenerator:
             comparison_content = f"""
   {'指标':<15} {'线性回归':<15} {'多项式回归':<15}
   {'-' * 45}
-  {'训练集 R²':<15} {linear_metrics.get('train_r2', 0):<15.4f} {poly_metrics.get('train_r2', 0):<15.4f}
-  {'测试集 R²':<15} {linear_metrics.get('test_r2', 0):<15.4f} {poly_metrics.get('test_r2', 0):<15.4f}
+  {'训练集 R2':<15} {linear_metrics.get('train_r2', 0):<15.4f} {poly_metrics.get('train_r2', 0):<15.4f}
+  {'测试集 R2':<15} {linear_metrics.get('test_r2', 0):<15.4f} {poly_metrics.get('test_r2', 0):<15.4f}
   {'测试集 RMSE':<15} {linear_metrics.get('test_rmse', 0):<15.4f} {poly_metrics.get('test_rmse', 0):<15.4f}
 """
             self.add_paragraph(comparison_content)
@@ -369,7 +369,7 @@ class ReportGenerator:
             temp_content = f"""
   回归分析结果:
     - 相关系数 (R): {temp_water.get('correlation', 0):.4f}
-    - 决定系数 (R²): {temp_water.get('r_squared', 0):.4f}
+    - 决定系数 (R2): {temp_water.get('r_squared', 0):.4f}
     - 回归方程: 用水量 = {temp_water.get('slope', 0):.4f} * 温度 + {temp_water.get('intercept', 0):.4f}
     - P值: {temp_water.get('p_value', 1):.4f}
     - {'统计显著 (p < 0.05)' if temp_water.get('p_value', 1) < 0.05 else '统计不显著'}

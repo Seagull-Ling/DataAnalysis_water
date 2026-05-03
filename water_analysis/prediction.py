@@ -22,12 +22,9 @@ class WaterConsumptionPredictor:
         self.poly_model = None
         self.poly_features = None
 
-    def prepare_features(self, df, include_temp=True):
+    def prepare_features(self, df, include_temp=True, for_prediction=False):
         if df is None:
             return None, None
-
-        features = []
-        target = 'TotalWater' if 'TotalWater' in df.columns else 'AvgWaterPerHour'
 
         X = pd.DataFrame()
         X['Month'] = df['Month']
@@ -42,7 +39,15 @@ class WaterConsumptionPredictor:
             if temp_notna.any():
                 X['Temperature'] = df['Temperature'].fillna(df['Temperature'].mean())
 
-        y = df[target]
+        if for_prediction:
+            return X, None
+
+        if 'TotalWater' in df.columns:
+            y = df['TotalWater']
+        elif 'AvgWaterPerHour' in df.columns:
+            y = df['AvgWaterPerHour']
+        else:
+            y = None
 
         return X, y
 
@@ -73,8 +78,8 @@ class WaterConsumptionPredictor:
         }
 
         print(f"线性回归模型训练完成:")
-        print(f"  训练集 R²: {metrics['train_r2']:.4f}")
-        print(f"  测试集 R²: {metrics['test_r2']:.4f}")
+        print(f"  训练集 R2: {metrics['train_r2']:.4f}")
+        print(f"  测试集 R2: {metrics['test_r2']:.4f}")
         print(f"  测试集 RMSE: {metrics['test_rmse']:.4f}")
 
         return metrics, X_train, X_test, y_train, y_test, y_train_pred, y_test_pred
@@ -109,8 +114,8 @@ class WaterConsumptionPredictor:
         }
 
         print(f"多项式回归模型训练完成 (degree={degree}):")
-        print(f"  训练集 R²: {metrics['train_r2']:.4f}")
-        print(f"  测试集 R²: {metrics['test_r2']:.4f}")
+        print(f"  训练集 R2: {metrics['train_r2']:.4f}")
+        print(f"  测试集 R2: {metrics['test_r2']:.4f}")
         print(f"  测试集 RMSE: {metrics['test_rmse']:.4f}")
 
         return metrics, X_train, X_test, y_train, y_test, y_train_pred, y_test_pred
@@ -132,7 +137,7 @@ class WaterConsumptionPredictor:
                     future_df.groupby('Month')['Temperature'].transform('mean')
                 )
 
-        X_future, _ = self.prepare_features(future_df, include_temp='Temperature' in future_df.columns)
+        X_future, _ = self.prepare_features(future_df, include_temp='Temperature' in future_df.columns, for_prediction=True)
 
         if model_type == 'linear' and self.linear_model is not None:
             predictions = self.linear_model.predict(X_future)
@@ -264,8 +269,8 @@ class WaterConsumptionPredictor:
                 print("-" * 60)
                 print(f"{'指标':<15} {'线性回归':<15} {'多项式回归(degree=2)':<15}")
                 print("-" * 45)
-                print(f"{'训练集 R²':<15} {linear_metrics['train_r2']:<15.4f} {poly_metrics['train_r2']:<15.4f}")
-                print(f"{'测试集 R²':<15} {linear_metrics['test_r2']:<15.4f} {poly_metrics['test_r2']:<15.4f}")
+                print(f"{'训练集 R2':<15} {linear_metrics['train_r2']:<15.4f} {poly_metrics['train_r2']:<15.4f}")
+                print(f"{'测试集 R2':<15} {linear_metrics['test_r2']:<15.4f} {poly_metrics['test_r2']:<15.4f}")
                 print(f"{'测试集 RMSE':<15} {linear_metrics['test_rmse']:<15.4f} {poly_metrics['test_rmse']:<15.4f}")
                 print(f"{'测试集 MAE':<15} {linear_metrics['test_mae']:<15.4f} {poly_metrics['test_mae']:<15.4f}")
 
