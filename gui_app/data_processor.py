@@ -71,32 +71,48 @@ class DataProcessor:
             if "HY_TIME_STAMP" not in self.df.columns:
                 return False, "数据缺少 HY_TIME_STAMP 列"
             
-            self.df["HY_TIME_STAMP"] = [self.parse_time(m) for m in self.df["HY_TIME_STAMP"]]
+            self.df["HY_TIME_STAMP"] = pd.to_datetime(
+                [self.parse_time(m) for m in self.df["HY_TIME_STAMP"]],
+                errors='coerce'
+            )
+            
+            valid_time_mask = self.df["HY_TIME_STAMP"].notna()
+            valid_count = valid_time_mask.sum()
+            total_count = len(self.df)
+            if valid_count < total_count:
+                print(f"警告: 有 {total_count - valid_count} 条记录时间解析失败，已跳过")
+            
+            self.df = self.df[valid_time_mask].copy()
             
             endData = datetime.datetime.strptime(end_date, "%Y-%m-%d %H:%M:%S")
             timeLimit = self.df["HY_TIME_STAMP"] < endData
-            ind = self.df[timeLimit].index
-            self.df = self.df.loc[ind, :]
+            self.df = self.df[timeLimit].copy()
             
-            self.df["TimeStamp"] = [m.timestamp() for m in self.df["HY_TIME_STAMP"]]
+            self.df["TimeStamp"] = self.df["HY_TIME_STAMP"].apply(lambda x: x.timestamp() if pd.notna(x) else np.nan)
             self.df = self.df.sort_values(by=['HY_METER_NUMBER', 'HY_TIME_STAMP'], axis=0, ascending=True)
             self.df = self.df.reset_index(drop=True)
             
-            self.df['Hour'] = [m.hour for m in self.df["HY_TIME_STAMP"]]
-            self.df['Day'] = [m.day for m in self.df["HY_TIME_STAMP"]]
-            self.df['Month'] = [m.month for m in self.df["HY_TIME_STAMP"]]
-            self.df['Weekday'] = [m.weekday() for m in self.df["HY_TIME_STAMP"]]
-            self.df['Date'] = [m.date() for m in self.df["HY_TIME_STAMP"]]
+            self.df['Hour'] = self.df["HY_TIME_STAMP"].dt.hour
+            self.df['Day'] = self.df["HY_TIME_STAMP"].dt.day
+            self.df['Month'] = self.df["HY_TIME_STAMP"].dt.month
+            self.df['Weekday'] = self.df["HY_TIME_STAMP"].dt.weekday
+            self.df['Date'] = self.df["HY_TIME_STAMP"].dt.date
             
             def func(da):
-                cha = da[1] - da[0]
+                if len(da) < 2:
+                    return np.nan
+                da_arr = np.array(da)
+                cha = da_arr[1] - da_arr[0]
                 if cha < 0 or cha > 300:
                     return 0
                 else:
                     return cha
             
             def func2(da):
-                cha = da[1] - da[0]
+                if len(da) < 2:
+                    return np.nan
+                da_arr = np.array(da)
+                cha = da_arr[1] - da_arr[0]
                 if cha / 60 <= 90:
                     return 1
                 else:
@@ -113,8 +129,10 @@ class DataProcessor:
             
             self.df_processed = self.df.copy()
             
-            return True, "数据预处理完成"
+            return True, f"数据预处理完成，共 {len(self.df_processed)} 条有效记录"
         except Exception as e:
+            import traceback
+            traceback.print_exc()
             return False, f"预处理失败: {str(e)}"
     
     def get_user_list(self) -> List:
