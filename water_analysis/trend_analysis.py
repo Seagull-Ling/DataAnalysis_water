@@ -206,8 +206,12 @@ class TrendAnalyzer:
         print("\n正在分析月度趋势...")
 
         monthly_data = self.monthly_stats.copy()
-        monthly_data['MonthName'] = ['1月', '2月', '3月', '4月', '5月', '6月',
-                                      '7月', '8月', '9月', '10月', '11月', '12月']
+        
+        month_names = {
+            1: '1月', 2: '2月', 3: '3月', 4: '4月', 5: '5月', 6: '6月',
+            7: '7月', 8: '8月', 9: '9月', 10: '10月', 11: '11月', 12: '12月'
+        }
+        monthly_data['MonthName'] = monthly_data['Month'].map(month_names)
 
         self.trend_results['monthly'] = monthly_data
 
@@ -409,7 +413,8 @@ class TrendAnalyzer:
         ax.set_xlabel('月份')
         ax.set_ylabel('总用水量 (立方米)')
         ax.set_title('月度用水量趋势')
-        ax.set_xticks(range(1, 13))
+        
+        ax.set_xticks(monthly['Month'])
         ax.set_xticklabels(monthly['MonthName'])
         ax.grid(True, alpha=0.3, axis='y')
 
